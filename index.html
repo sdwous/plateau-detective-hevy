@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plateau Detective — Hevy Labs</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--tx:#e6edf3;--mut:#8b949e;--acc:#3fb950;--warn:#d29922;--bad:#f85149;--blue:#58a6ff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui;background:var(--bg);color:var(--tx)}
+header,main{max-width:1080px;margin:auto;padding:20px}h1{margin:.2em 0;font-size:2.2rem}.sub{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-size:2rem;font-weight:800}.mut{color:var(--mut)}button,select{background:#21262d;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer}
+button:hover{border-color:var(--acc)}canvas{width:100%;height:220px}.tag{display:inline-block;padding:2px 9px;border-radius:99px;border:1px solid var(--warn);color:var(--warn)}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid var(--line);text-align:left}
+.bar{height:10px;background:#21262d;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+@media(max-width:640px){h1{font-size:1.7rem}}
+</style></head><body>
+<header><div class="tag">Hevy Labs · Best Insight</div><h1>🕵️ Plateau Detective</h1>
+<p class="sub">Your Hevy log already knows why a lift stalled. We interrogate it — volume, intensity, frequency, exercise rotation — and give <b>one</b> next-session decision with its evidence and confidence. No black box, no generic “train harder”.</p>
+<p><button id="connect">Connect Hevy (OAuth)</button> <button id="demo">▶ Judge demo data</button>
+<label> Import Hevy JSON <input id="file" type="file" accept=".json" hidden></label>
+<select id="lift"></select></p><p class="mut" id="status">Demo data is synthetic and labelled as such. Connect uses the Hevy OAuth app once its client ID is configured (see README); judges can test with their own account.</p></header>
+<main>
+<section class="grid" id="kpis"></section>
+<section class="card"><h2>Estimated 1RM trend</h2><canvas id="chart" width="1000" height="300"></canvas><p class="mut">Epley estimate from top set each session. Flat line + rising volume = fatigue, not laziness.</p></section>
+<section class="grid"><div class="card"><h2>🔎 The verdict</h2><div id="verdict"></div></div>
+<div class="card"><h2>📋 Next session prescription</h2><div id="rx"></div></div></section>
+<section class="card"><h2>Evidence table</h2><div id="evidence"></div></section>
+<section class="card"><h2>How it decides (auditable)</h2><ol>
+<li>Plateau = e1RM slope over last 6 sessions within ±0.5%/week while ≥5 sessions logged.</li>
+<li>Cause ranking scores four signals: volume spike (&gt;+25% vs prior block), intensity creep (top sets ≥92% e1RM repeatedly), frequency drop, and stale variation (same exercise &gt;10 weeks).</li>
+<li>Prescription changes exactly one variable, so the next 3 sessions actually test the hypothesis. Confidence drops when data is sparse — we say so.</li></ol>
+<p class="mut">Privacy: analysis runs in your browser. Tokens are never sent to our server (there isn't one). Not medical advice.</p></section>
+</main>
+<script src="app.js"></script></body></html>
