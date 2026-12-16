@@ -78,10 +78,16 @@ if(typeof document!=='undefined'){
       i?ctx.lineTo(x,yy):ctx.moveTo(x,yy);ctx.fillStyle='#58a6ff';ctx.fillRect(x-3,yy-3,6,6);});ctx.stroke();}
   $('demo').onclick=()=>{data=demoData();$('lift').innerHTML='';$('status').textContent='Synthetic demo data loaded.';render();};
   $('lift').onchange=render;
-  $('connect').onclick=()=>{const id=localStorage.getItem('hevy_client_id');
-    if(!id){$('status').textContent='OAuth client ID not configured yet — the Hevy Developer Portal app must be created first (see SUBMISSION-PACK.md). Demo + JSON import work now.';return;}
-    location.href='https://developers.hevy.com/oauth/authorize?response_type=code&client_id='+encodeURIComponent(id)
-      +'&redirect_uri='+encodeURIComponent(location.origin+location.pathname);};
+  const HEVY_CLIENT_ID='92459869ccf092b2ab1ff1267baeb77a';
+  const HEVY_REDIRECT_URI='https://sdwous.github.io/plateau-detective-hevy/';
+  function hevyAuthorizeUrl(state){return 'https://hevy.com/oauth/authorize?client_id='+encodeURIComponent(HEVY_CLIENT_ID)
+    +'&redirect_uri='+encodeURIComponent(HEVY_REDIRECT_URI)+'&state='+encodeURIComponent(state);}
+  $('connect').onclick=()=>{const state=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now());
+    sessionStorage.setItem('hevy_oauth_state',state);location.href=hevyAuthorizeUrl(state);};
+  const params=new URLSearchParams(location.search);
+  if(params.get('code')){const ok=params.get('state')&&params.get('state')===sessionStorage.getItem('hevy_oauth_state');
+    $('status').textContent='Hevy authorization code received'+(ok?' (state verified)':'')+'. Exchanging it for an access token requires a backend, because the client secret must never live in the browser — so live account data is not loaded here yet. The labelled demo data below still works, and JSON import stays fully local.';
+    history.replaceState(null,'',location.pathname);}
   document.querySelector('label').onclick=()=>$('file').click();
   $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{
     const j=JSON.parse(t);data=fromHevyWorkouts(j.workouts||j);$('lift').innerHTML='';

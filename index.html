@@ -15,7 +15,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px so
 <p class="sub">Your Hevy log already knows why a lift stalled. We interrogate it — volume, intensity, frequency, exercise rotation — and give <b>one</b> next-session decision with its evidence and confidence. No black box, no generic “train harder”.</p>
 <p><button id="connect">Connect Hevy (OAuth)</button> <button id="demo">▶ Judge demo data</button>
 <label> Import Hevy JSON <input id="file" type="file" accept=".json" hidden></label>
-<select id="lift"></select></p><p class="mut" id="status">Demo data is synthetic and labelled as such. Connect uses the Hevy OAuth app once its client ID is configured (see README); judges can test with their own account.</p></header>
+<select id="lift"></select></p><p class="mut" id="status">Demo data is synthetic and labelled as such. Connect opens Hevy OAuth (read-only workout + profile scopes); judges can test with their own account.</p></header>
 <main>
 <section class="grid" id="kpis"></section>
 <section class="card"><h2>Estimated 1RM trend</h2><canvas id="chart" width="1000" height="300"></canvas><p class="mut">Epley estimate from top set each session. Flat line + rising volume = fatigue, not laziness.</p></section>
